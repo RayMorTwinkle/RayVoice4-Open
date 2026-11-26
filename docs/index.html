@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102320"><meta name="description" content="听一段真实的机械键盘声，检查语音门控的前后决定，并在本机开始中文语音输入。">
+  <title>RayVoice4 · 声音实验室</title>
+  <link rel="stylesheet" href="lab.css"><script src="specimens.js" defer></script><script src="lab.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#lab">跳至录音实验</a>
+<header><div class="wrap nav"><a class="wordmark" href="#top" aria-label="RayVoice4 首页"><span class="mark" aria-hidden="true">言</span>RayVoice<span class="four">4</span></a><nav aria-label="页面导航"><a href="#lab">录音实验</a><a href="#film">短片</a><a href="#local">本机体验</a></nav></div></header>
+<main id="top">
+<section class="hero wrap"><div class="hero-copy"><p class="overline">RayVoice4 Open Edition</p><h1>这串键盘声，<br>该写成<em>文字</em>吗？</h1><p class="lede">听一段机械键盘实录，看看同一段声音如何在语音输入的最后一道能量门前，得到两个答案。</p><div class="links"><a class="button light" href="#lab">试听真实样本</a><a class="text-link" href="#local">在本机运行</a></div></div>
+<figure class="hero-art"><img src="media/acoustic-print.png" alt="IBM M2 键盘录音的三维频谱，横轴为时间，金色到绿色由低频过渡到高频，山峰高度代表对数幅度。"><figcaption><span>IBM M2</span><span>键盘实录 · 三维频谱</span></figcaption></figure></section>
+<section class="paper" id="lab"><div class="wrap"><div class="section-head"><div><p class="overline">公开录音回放</p><h2>听声，再看判定。</h2></div><p>选一条样本。波形来自附带的 WAV，每条按自身峰值归一化。实验结果取自两个版本的逐条回放日志。</p></div>
+<div class="specimen"><div class="specimen-menu" aria-label="选择试听样本"><button data-sample="0" aria-pressed="true">机械键盘</button><button data-sample="1" aria-pressed="false">普通话问候</button><button data-sample="2" aria-pressed="false">漏检短词</button></div>
+<div class="scope"><div class="scope-title"><strong id="sample-title">机械键盘</strong><span id="audio-meta"></span></div><canvas id="wave" aria-label="当前录音的振幅包络"></canvas><audio id="player" controls preload="none" aria-label="试听所选录音"></audio></div>
+<div class="readout" aria-live="polite"><p id="sample-desc"></p><div><span>旧版</span><strong id="old"></strong></div><div><span>新版</span><strong id="new"></strong></div></div></div>
+<p class="method">旧版把超过底噪门槛的整帧累加。新版仍用 30 毫秒估计背景能量，再用约 5 毫秒的小窗计时。累计达到 200 毫秒、且至少有一段连续 100 毫秒时，才放行。</p>
+<div class="evidence"><article><strong>30 <i>→</i> 0</strong><h3>合成敲击的误放行数</h3><p>同一组 30 条输入，改变采样率、敲击宽度和起点。</p></article><article><strong>40 <small>/ 40</small></strong><h3>前后都通过的行为对照</h3><p>包括底噪、短响、有停顿的声段和差一个采样点的尾帧。</p></article><article><strong>4 <small>/ 10</small></strong><h3>两版都漏掉的英语数字</h3><p>同一位说话人的短词。另一个留出样本是快速打字，两版都拦住了它。</p></article></div>
+<div class="source-links"><a href="evals/refactor-1126-report.md">完整评测报告（Markdown）</a><a href="evals/artifacts/before.json">旧版原始结果</a><a href="evals/artifacts/after.json">新版原始结果</a><a href="evals/artifacts/fixtures/CREDITS.md">录音署名与许可</a></div>
+</div></section>
+<section id="film" class="wrap film"><div><p class="overline">项目短片</p><h2>从空气，<br>到光标前。</h2><p>跟随中文旁白看一次录音怎样变成波形，再走进本机语音工作台。</p></div><video controls playsinline preload="none" poster="media/promo-cover.jpg" aria-label="RayVoice4 中文项目短片，含中文字幕"><source src="media/promo.mp4" type="video/mp4">浏览器无法播放时可下载短片。</video></section>
+<section id="local" class="start"><div class="wrap start-inner"><div><p class="overline">本机语音工作台</p><h2>试试你的第一句。</h2><p>在仓库根目录启动，打开终端显示的地址。先用离线样例，再导入 WAV 或录音。接入自己的兼容服务后，可把转写追加到草稿并复制。</p></div><div class="terminal"><span>Python 3.9+ · 标准库</span><code>python3 app.py</code><button id="copy" type="button">复制命令</button><p id="copy-status" role="status"></p></div></div></section>
+</main><footer class="wrap"><span>RayVoice4 · RayMorTwinkle</span><a href="#top">回到开头</a></footer>
+</body></html>

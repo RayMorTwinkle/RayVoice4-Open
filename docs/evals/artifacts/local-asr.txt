@@ -1,0 +1,34 @@
+{
+  "check": "本机浏览器导入 WAV，经工作台的 multipart 接口调用真实 whisper.cpp 模型并追加结果",
+  "fixture": {
+    "source": "macOS say Tingting, PCM WAV mono 16 kHz",
+    "text": "大家好，欢迎使用语音输入。今天的会议安排在下午三点。",
+    "sha256": "ed7715dda358059220268e9c11e7aee188b08870b3200b662fac424d2b7150af"
+  },
+  "recognizer": {
+    "engine": "pywhispercpp 1.5.1 (whisper.cpp 1.8.5), CPU",
+    "model": "ggerganov/whisper.cpp ggml-tiny-q5_1.bin",
+    "model_sha256": "818710568da3ca15689e31a743197b520007872ff9576237bda97bd1b469c3d7",
+    "language": "zh"
+  },
+  "route": "loopback /api/transcribe -> loopback /v1/audio/transcriptions",
+  "measured": {
+    "source": "已导入的 WAV",
+    "gate": "本机检测到连续能量",
+    "preview": true,
+    "kind": "语音转录 · 可编辑",
+    "draft": "今天的会议记录里，有一句值得留下来。把想法说完整，再慢慢找到最贴切的词。\n大家好 歡迎使用魚因輸入今天的會議安排在下午3點",
+    "status": "转录结果已追加到听写稿。",
+    "demoPreserved": true
+  },
+  "capture": {
+    "input": "浏览器合成振荡器 → MediaStream → AudioWorklet",
+    "header": "RIFF",
+    "rate": 48000,
+    "declaredPcmBytes": 209920,
+    "actualPcmBytes": 209920,
+    "hasNonzeroPCM": true,
+    "energy": "连续能量较弱，仍可发送",
+    "canSend": true
+  }
+}

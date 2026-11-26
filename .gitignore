@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+.env.*
+*.wav
+*.pem
+*.key
+node_modules/
+
+# Only the named, attributed public evaluation recordings belong in Git.
+!/docs/evals/artifacts/fixtures/keyboard.wav
+!/docs/evals/artifacts/fixtures/greeting.wav
+!/docs/evals/artifacts/fixtures/typing.wav
+!/docs/evals/artifacts/fixtures/digits/[0-9]_jackson_0.wav

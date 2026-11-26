@@ -1,0 +1,783 @@
+{
+  "label": "backup1126",
+  "python": "3.12.13",
+  "platform": "Darwin",
+  "arch": "arm64",
+  "module_sha256": "b3ca486657d730b26918dacde3bcd429e975fcbd970abc32d968ea9ac74ba290",
+  "runner_sha256": "6ce5f5366fadb4eeb99a6302e528b56e9ce7175bc6765d86b51226868281b324",
+  "groups": {
+    "recorded": {
+      "total": 2,
+      "correct": 1,
+      "false_positive": 1,
+      "false_negative": 0
+    },
+    "holdout": {
+      "total": 11,
+      "correct": 7,
+      "false_positive": 0,
+      "false_negative": 4
+    },
+    "sparse_impacts": {
+      "total": 30,
+      "correct": 0,
+      "false_positive": 30,
+      "false_negative": 0
+    },
+    "controls": {
+      "total": 40,
+      "correct": 40,
+      "false_positive": 0,
+      "false_negative": 0
+    }
+  },
+  "cases": [
+    {
+      "case": "keyboard",
+      "group": "recorded",
+      "rate": 16000,
+      "pcm_sha256": "d6f8d034ca8e72fd5545dd5790157ad2fbfee99fdb82d1d0a69dfe52b5fa3543",
+      "samples": 68360,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "greeting",
+      "group": "recorded",
+      "rate": 16000,
+      "pcm_sha256": "e3030d5d8a7bde49d303e706f22be0f35ec546a492758107b86e81fa9fbf9567",
+      "samples": 24329,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "typing",
+      "group": "holdout",
+      "rate": 16000,
+      "pcm_sha256": "8870db41049ee85afcbb5c6b54ec208a67032b249561e4c39dfece829952924b",
+      "samples": 366265,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "0_jackson_0",
+      "group": "holdout",
+      "rate": 8000,
+      "pcm_sha256": "203db486a8a01b665143fe56dff56b2fb15899ade96aa2483b499528fbb7816b",
+      "samples": 5148,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "1_jackson_0",
+      "group": "holdout",
+      "rate": 8000,
+      "pcm_sha256": "1f9bd75e27bbed293db3a5b6c19505161cb784cf9f660fec37a3fb3923632771",
+      "samples": 4138,
+      "expected": true,
+      "actual": false
+    },
+    {
+      "case": "2_jackson_0",
+      "group": "holdout",
+      "rate": 8000,
+      "pcm_sha256": "0924e4610f66fb222eaa781c617a93e35d8e7fc9b442b10a59a47c03f78efbf2",
+      "samples": 3990,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "3_jackson_0",
+      "group": "holdout",
+      "rate": 8000,
+      "pcm_sha256": "0362de183064d5a199018e1f20fd93cbadf0b65f70f1e876930442ce7a6f18a0",
+      "samples": 3886,
+      "expected": true,
+      "actual": false
+    },
+    {
+      "case": "4_jackson_0",
+      "group": "holdout",
+      "rate": 8000,
+      "pcm_sha256": "802709dfe3bf4b6628a73ab9376ea42b53f9d0eb359edf9fe475b35ad7ba3677",
+      "samples": 3708,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "5_jackson_0",
+      "group": "holdout",
+      "rate": 8000,
+      "pcm_sha256": "16c37a5296f8f9fc396d4f0c04ecab2b01b5b96ce03c26fae0d84779252efdda",
+      "samples": 3394,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "6_jackson_0",
+      "group": "holdout",
+      "rate": 8000,
+      "pcm_sha256": "b95cc2c81bb0c8b082b4978c02e02a8b46722eaa5d6bcfe6a40dc359126a0ec4",
+      "samples": 6623,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "7_jackson_0",
+      "group": "holdout",
+      "rate": 8000,
+      "pcm_sha256": "0b88439ee5333694b9bf5b5887c490c45452558495135b873df9d000fc662070",
+      "samples": 3457,
+      "expected": true,
+      "actual": false
+    },
+    {
+      "case": "8_jackson_0",
+      "group": "holdout",
+      "rate": 8000,
+      "pcm_sha256": "d33c41ef66aab96a9d31bddea587c81213b32ee4f86350167c4cf308272d26da",
+      "samples": 2776,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "9_jackson_0",
+      "group": "holdout",
+      "rate": 8000,
+      "pcm_sha256": "202752398b0101319116ddaccc3900196457ef7f0785fbc278e79323c3dd4934",
+      "samples": 4827,
+      "expected": true,
+      "actual": false
+    },
+    {
+      "case": "impacts-0-1",
+      "group": "sparse_impacts",
+      "rate": 8000,
+      "pcm_sha256": "d7e8ceb22e28282363ccb8b6ec894df976ece0e9aba9a5c974e7effc05561f5f",
+      "samples": 8000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-0-3",
+      "group": "sparse_impacts",
+      "rate": 8000,
+      "pcm_sha256": "3e6eebf896665457c31fa714de9ea71f00a58dbf544fa18a06d614d4d8b69724",
+      "samples": 8000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-13-1",
+      "group": "sparse_impacts",
+      "rate": 8000,
+      "pcm_sha256": "3a8398db11bc174771fef3882e7518d3381518ac6934d9a80f1162e0f76e05be",
+      "samples": 8000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-13-3",
+      "group": "sparse_impacts",
+      "rate": 8000,
+      "pcm_sha256": "5dc82551aeb56115e5448f94ba01baa6f6da817586a95c3982210f9edaec1761",
+      "samples": 8000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-29-1",
+      "group": "sparse_impacts",
+      "rate": 8000,
+      "pcm_sha256": "c37e8944471771946a6f94801f2e702ab43480887abd74cc57fd09c872c17bcc",
+      "samples": 8000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-29-3",
+      "group": "sparse_impacts",
+      "rate": 8000,
+      "pcm_sha256": "a691cedcb4890e00d01653caf19be62a01863dfabe8ad302cd514256654086d6",
+      "samples": 8000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "digital-silence",
+      "group": "controls",
+      "rate": 8000,
+      "pcm_sha256": "f85f2c34eb2843d2aa5951ee6e8e76985655b2e3ae2cbdd76bdfd654ecf19997",
+      "samples": 8000,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "low-noise",
+      "group": "controls",
+      "rate": 8000,
+      "pcm_sha256": "601a21219b68cc04920aa6ce2254735e65dafb8b89dbd5da486b059e286c3690",
+      "samples": 8000,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "stationary-noise",
+      "group": "controls",
+      "rate": 8000,
+      "pcm_sha256": "cbcb62ed9bac27ba4776df89bd47dcaa28fc29a5149d62c6e69e116bb94ce01b",
+      "samples": 8000,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "tone-120ms",
+      "group": "controls",
+      "rate": 8000,
+      "pcm_sha256": "16fe81f9ef5123d8f141832fa3a6a8c3ba6125ec5a062399c112715c13601c30",
+      "samples": 8000,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "tone-420ms",
+      "group": "controls",
+      "rate": 8000,
+      "pcm_sha256": "dca7304c984a0efa524158649810c48d3ee05eed420739dc4bcfb54ab1512c9c",
+      "samples": 8000,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "tail-1599",
+      "group": "controls",
+      "rate": 8000,
+      "pcm_sha256": "b3da168b85859d9c5ebbbfc217f843973dd98234633f245d86f165a7797dc043",
+      "samples": 7359,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "tail-1600",
+      "group": "controls",
+      "rate": 8000,
+      "pcm_sha256": "22d96e92379e86c6f6fdb03609d660a9f4b2c4d8b870e0818439fcf950d9d10c",
+      "samples": 7360,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "separated-syllables",
+      "group": "controls",
+      "rate": 8000,
+      "pcm_sha256": "f3c1813c6937d409adf9ae646d052f78d8669aa42e607bb49c8c68ac7992e4c4",
+      "samples": 8000,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "impacts-0-1",
+      "group": "sparse_impacts",
+      "rate": 16000,
+      "pcm_sha256": "78d3e9f6ea619ca1d000e6dd0a2ca270430893556ede20a9c6452915f43ff34e",
+      "samples": 16000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-0-3",
+      "group": "sparse_impacts",
+      "rate": 16000,
+      "pcm_sha256": "ce66bff6c5fc7600865f459b2f293921c6872a262c3b2d19a40f305bff063f83",
+      "samples": 16000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-13-1",
+      "group": "sparse_impacts",
+      "rate": 16000,
+      "pcm_sha256": "eff0433af244ff81699ef32cfea6e2ea6a9925f614848988cf2ebb9bcf01ae4f",
+      "samples": 16000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-13-3",
+      "group": "sparse_impacts",
+      "rate": 16000,
+      "pcm_sha256": "c7ab20521a9bc6ee2f712b7d430091b62796dab850d3788194be6e469f37645e",
+      "samples": 16000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-29-1",
+      "group": "sparse_impacts",
+      "rate": 16000,
+      "pcm_sha256": "207b7ed4b3ba3827c60de57bab7833543ad9841ab01bd2ab07f223458ed1543d",
+      "samples": 16000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-29-3",
+      "group": "sparse_impacts",
+      "rate": 16000,
+      "pcm_sha256": "6f187df66e6b7d2a17a967d481e5df155f754e6ac6b28259d5a876f46e645794",
+      "samples": 16000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "digital-silence",
+      "group": "controls",
+      "rate": 16000,
+      "pcm_sha256": "0c92bddb4e96f3ea9ec9f0f64a668255a6c15527ac09f6f119cafde60c7c4a39",
+      "samples": 16000,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "low-noise",
+      "group": "controls",
+      "rate": 16000,
+      "pcm_sha256": "1b66db12ce0506af830bc8e295ad3ba4cda228e132e12490ee48aa4dde3d2fd1",
+      "samples": 16000,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "stationary-noise",
+      "group": "controls",
+      "rate": 16000,
+      "pcm_sha256": "dc02d3a40b593c7be54f719df294b7ea6714763bf780f02c8e0348cedfca205e",
+      "samples": 16000,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "tone-120ms",
+      "group": "controls",
+      "rate": 16000,
+      "pcm_sha256": "87a5da22d95bc314946e75dde03fef7f940dd3b1303c9d64200991ec39132e03",
+      "samples": 16000,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "tone-420ms",
+      "group": "controls",
+      "rate": 16000,
+      "pcm_sha256": "77e36cafd1dd180cbaaca26ccb8987c390370df7c4515686517e2932d62cdec4",
+      "samples": 16000,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "tail-3199",
+      "group": "controls",
+      "rate": 16000,
+      "pcm_sha256": "7fcb337ac94d7e059b15fb2fbb5c50b9593cf498a23e0a8b8168cef8aed2ba1d",
+      "samples": 14719,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "tail-3200",
+      "group": "controls",
+      "rate": 16000,
+      "pcm_sha256": "0ab1969061378c18ba7569b32e7f1aea85449c251dbc156a44cc753ad7cade63",
+      "samples": 14720,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "separated-syllables",
+      "group": "controls",
+      "rate": 16000,
+      "pcm_sha256": "a0aa58a20890b7535431cd7b84e7d7d418e3f66487dc4a453915f700cac08aec",
+      "samples": 16000,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "impacts-0-1",
+      "group": "sparse_impacts",
+      "rate": 24000,
+      "pcm_sha256": "aaf1a2d351c6417178d4b42ae2f7ff08e67e2c3c5d5b0607a0cffed1053c4931",
+      "samples": 24000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-0-3",
+      "group": "sparse_impacts",
+      "rate": 24000,
+      "pcm_sha256": "c8e23d5bd4a51ee966d3a39b04de565c91739cfa7f13249a59ea13954fcea381",
+      "samples": 24000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-13-1",
+      "group": "sparse_impacts",
+      "rate": 24000,
+      "pcm_sha256": "6764cb434c7597dd0e8e6bff78d8dae64a2896175dbec7df87bdaf4c796e7236",
+      "samples": 24000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-13-3",
+      "group": "sparse_impacts",
+      "rate": 24000,
+      "pcm_sha256": "ef0ec2ec1e16542c30222702cab03ca3abefbb31c3de0b918134d65d0af6e2b7",
+      "samples": 24000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-29-1",
+      "group": "sparse_impacts",
+      "rate": 24000,
+      "pcm_sha256": "ed45ecac01d86b42a00f0e23dbf7cd8b08bcb61015bb245192e065bd74ecd424",
+      "samples": 24000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-29-3",
+      "group": "sparse_impacts",
+      "rate": 24000,
+      "pcm_sha256": "206ad1c2f85eb9506809906322706ce9e675dc2f9ecdd08a8b1d7452bf293bae",
+      "samples": 24000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "digital-silence",
+      "group": "controls",
+      "rate": 24000,
+      "pcm_sha256": "bb918147fe10391b43adeba4bd21b9ef32e5bd6c5076c3517733a05ed6dd0569",
+      "samples": 24000,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "low-noise",
+      "group": "controls",
+      "rate": 24000,
+      "pcm_sha256": "46e924cfd55cdb36b51630dbbfebec5bef0e6c7336905de971cf37294690e0bf",
+      "samples": 24000,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "stationary-noise",
+      "group": "controls",
+      "rate": 24000,
+      "pcm_sha256": "78ccd2c010e8f0e3580cd179592affc6598dc382bbb1ccdb56529488d4401d70",
+      "samples": 24000,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "tone-120ms",
+      "group": "controls",
+      "rate": 24000,
+      "pcm_sha256": "16aad4ab7c5740d70dcc79f83e61b5041b91e9ed3cd170d090b8cc0eca33a605",
+      "samples": 24000,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "tone-420ms",
+      "group": "controls",
+      "rate": 24000,
+      "pcm_sha256": "85fe6290fabb97021c05b39aaf43467606fe6f2adff1a61d0145f2c6f2f0baa5",
+      "samples": 24000,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "tail-4799",
+      "group": "controls",
+      "rate": 24000,
+      "pcm_sha256": "dbe9504ef65e7b6e53a89d433f2addccc9a2fb939c251535eb67fe2e5a0da702",
+      "samples": 22079,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "tail-4800",
+      "group": "controls",
+      "rate": 24000,
+      "pcm_sha256": "db6f7ba6737324da30a216286c4548c5693e2813cc39cfd2b31dc7a995f7fc45",
+      "samples": 22080,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "separated-syllables",
+      "group": "controls",
+      "rate": 24000,
+      "pcm_sha256": "077d1e5620654559d1e760cea0943a99c3f3a22eed419cbf592a8065d7601dec",
+      "samples": 24000,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "impacts-0-1",
+      "group": "sparse_impacts",
+      "rate": 44100,
+      "pcm_sha256": "2424263cf13bda0f138185af7a252337b3ff1d325d66211852ff72355ae958ba",
+      "samples": 44100,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-0-3",
+      "group": "sparse_impacts",
+      "rate": 44100,
+      "pcm_sha256": "4f255e90c64c467984e110ae3a5dd821eb5c1e461274df6d9403c7c7487fe994",
+      "samples": 44100,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-13-1",
+      "group": "sparse_impacts",
+      "rate": 44100,
+      "pcm_sha256": "8b49f58570b1cdbcbb43a2d1ac0da6998c05ea388fda8a2e7d78fa2044a71aae",
+      "samples": 44100,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-13-3",
+      "group": "sparse_impacts",
+      "rate": 44100,
+      "pcm_sha256": "10e751c23b1c2a5586ac7cb52a3881f61eba1733a4e1d7496e9973561065eba0",
+      "samples": 44100,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-29-1",
+      "group": "sparse_impacts",
+      "rate": 44100,
+      "pcm_sha256": "432413a84a8aefb9f517959356bc3f945c829e64438cd0b7e9ee5c1a9bba686a",
+      "samples": 44100,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-29-3",
+      "group": "sparse_impacts",
+      "rate": 44100,
+      "pcm_sha256": "ab651db97bfbbfeffed1125e1b5e885e46be7829992734c2a8a928ba2dcbf272",
+      "samples": 44100,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "digital-silence",
+      "group": "controls",
+      "rate": 44100,
+      "pcm_sha256": "5b1870cf6b89ae9a9e699ccc42b21a6ebe1ace5234132811234dadaa066a03a6",
+      "samples": 44100,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "low-noise",
+      "group": "controls",
+      "rate": 44100,
+      "pcm_sha256": "a0c12c0cf7cea81dd014c027137bf0b5ab38271ffe44a294f4d9772a1e8fa8cc",
+      "samples": 44100,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "stationary-noise",
+      "group": "controls",
+      "rate": 44100,
+      "pcm_sha256": "4cd9f7a355f49ca786d3962715724c85597f6b37ad44124bd4fb8c3539ba4b46",
+      "samples": 44100,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "tone-120ms",
+      "group": "controls",
+      "rate": 44100,
+      "pcm_sha256": "758402db5bbfa28ed1a14c1d1fe6c55829be1ef200d4da65a76d73dfe6b13f51",
+      "samples": 44100,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "tone-420ms",
+      "group": "controls",
+      "rate": 44100,
+      "pcm_sha256": "3ebe0d130c1416bef4b998ef208d160dc9b97c88037bbad2eef2b5c7f7a450c8",
+      "samples": 44100,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "tail-8819",
+      "group": "controls",
+      "rate": 44100,
+      "pcm_sha256": "e093fed53972e26778c7b7e563536b68a026b5e697ba69b473d503a54fa54e3f",
+      "samples": 40571,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "tail-8820",
+      "group": "controls",
+      "rate": 44100,
+      "pcm_sha256": "465da75cbf35d1a3c12fb43eb6cf8bc5836e0802f83ecc8086ddc3ce22dd5cb2",
+      "samples": 40572,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "separated-syllables",
+      "group": "controls",
+      "rate": 44100,
+      "pcm_sha256": "4a9d275548329d2b1647cd8584c744834b05f253380f8b685ce7c7ef82d3e55d",
+      "samples": 44100,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "impacts-0-1",
+      "group": "sparse_impacts",
+      "rate": 48000,
+      "pcm_sha256": "d77badc91a9b30a64e291a8e55b60d9764a2c97726321775bc875c20d0f2d9c5",
+      "samples": 48000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-0-3",
+      "group": "sparse_impacts",
+      "rate": 48000,
+      "pcm_sha256": "9dbe51133fd314a1eee1e888d2af1ff7ad8ecd0417b37b7cb6645dcd555236b1",
+      "samples": 48000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-13-1",
+      "group": "sparse_impacts",
+      "rate": 48000,
+      "pcm_sha256": "21a6e05e82b388f1eee7e12c1dab4e12f9e6136d7ac91b24cf56658478f0ba33",
+      "samples": 48000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-13-3",
+      "group": "sparse_impacts",
+      "rate": 48000,
+      "pcm_sha256": "6b9b66252c52edc2383c75e01ffcc7b23b31f8116fa2481d42092306aae7bdda",
+      "samples": 48000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-29-1",
+      "group": "sparse_impacts",
+      "rate": 48000,
+      "pcm_sha256": "1e3447ce84cf5f6d5830f299f479411a65fab9f1142eeb31d613f231d925ff58",
+      "samples": 48000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "impacts-29-3",
+      "group": "sparse_impacts",
+      "rate": 48000,
+      "pcm_sha256": "c37e610eba6da33fb22b7f48c9488bc5fddae0486198041d50b4fc21029c4bdf",
+      "samples": 48000,
+      "expected": false,
+      "actual": true
+    },
+    {
+      "case": "digital-silence",
+      "group": "controls",
+      "rate": 48000,
+      "pcm_sha256": "55873fecc61a79e87ca550c7072e38ccdd7ecb600ace286fe4717952a97c42b0",
+      "samples": 48000,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "low-noise",
+      "group": "controls",
+      "rate": 48000,
+      "pcm_sha256": "265c192dbe1a001c952ffad93ed14ba809793906ce9351255efdfb3a0c54aca4",
+      "samples": 48000,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "stationary-noise",
+      "group": "controls",
+      "rate": 48000,
+      "pcm_sha256": "1165c4fa50ab600192304a3b4568685def9e501501faa591f3ff5f6b0292cd4f",
+      "samples": 48000,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "tone-120ms",
+      "group": "controls",
+      "rate": 48000,
+      "pcm_sha256": "d50be3874fc247feb2f0e1dad4b60c4dfacd4a0bb2bb658d5a4776a48b1c1691",
+      "samples": 48000,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "tone-420ms",
+      "group": "controls",
+      "rate": 48000,
+      "pcm_sha256": "48dd5619359b8dc23cf0adaf7aad46878901034c58d808d915527185ce5f68ed",
+      "samples": 48000,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "tail-9599",
+      "group": "controls",
+      "rate": 48000,
+      "pcm_sha256": "fac3ce7cab6aeec165983644e346fc3f24c214cdba99f0720d869d6f4b408c12",
+      "samples": 44159,
+      "expected": false,
+      "actual": false
+    },
+    {
+      "case": "tail-9600",
+      "group": "controls",
+      "rate": 48000,
+      "pcm_sha256": "d213a78218f078e8ac0b1df3589cb7a2bc7e5d03c02bcc971367d6277469596e",
+      "samples": 44160,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "case": "separated-syllables",
+      "group": "controls",
+      "rate": 48000,
+      "pcm_sha256": "ceef22a30068935bd964641d5bc918e42e3b35e98d1958a4bcf5d1edd765cc18",
+      "samples": 48000,
+      "expected": true,
+      "actual": true
+    }
+  ]
+}

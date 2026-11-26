@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b2c"><title>RayVoice · 本地听写台</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="/studio.css">
+</head>
+<body>
+  <main>
+    <header><div class="wordmark"><span class="stamp" aria-hidden="true">言</span> RayVoice<span class="edition">OPEN</span></div><span class="local"><i></i> 本机工作台</span></header>
+    <div class="intro"><h1>听写台<span>。</span></h1><p>录下一段声音，整理成可以带走的文字。</p></div>
+    <div class="desk">
+      <section class="input" aria-labelledby="input-title">
+        <div class="topline"><h2 id="input-title">声音输入</h2><span id="phase">待机</span></div>
+        <div class="scope"><canvas id="wave" aria-label="录音输入振幅"></canvas><span class="scope-label">INPUT MONITOR</span></div>
+        <div class="timer"><output id="time">00:00.0</output><span id="source">麦克风待命</span></div>
+        <div class="actions"><button id="record" class="primary"><span aria-hidden="true">●</span> 开始录音</button><button id="demo" class="quiet">播放示例</button></div>
+        <div class="file-row"><label class="file-link" for="file">导入 WAV</label><input id="file" type="file" accept=".wav,audio/wav,audio/x-wav" class="vhidden"><span>16 位 PCM · 最长 5 分钟</span></div>
+      </section>
+      <section class="paper" aria-labelledby="text-title">
+        <div class="topline"><h2 id="text-title">听写稿</h2><span id="kind">可编辑</span></div>
+        <label class="vhidden" for="transcript">编辑听写稿</label><textarea id="transcript" placeholder="听写结果会落在这里，也可以直接写下想法。" spellcheck="false"></textarea>
+        <div class="text-foot"><span id="count">0 字</span><button id="copy" disabled>复制文字</button></div>
+      </section>
+    </div>
+    <section class="routing" aria-labelledby="route-title">
+      <div><h2 id="route-title">转录服务</h2><p id="route">正在读取本机设置…</p></div>
+      <button id="send" disabled>发送转录 <span aria-hidden="true">↗</span></button>
+    </section>
+    <section id="preview" hidden aria-label="录音回听"><audio id="audio" controls preload="metadata"></audio><a id="download" download="rayvoice.wav">下载 WAV ↓</a><span id="energy"></span></section>
+    <p id="notice" role="status" aria-live="polite">离线示例使用预置文本。录音可先在本机回听。</p>
+  </main>
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>
