@@ -1,66 +1,137 @@
-# RayVoice4-Open · 本机中文听写台
+<div align="center">
 
-打开浏览器，录一句话，回听后再决定是否转写。你可以使用离线样例体验改稿和复制，也可以接入自己运行的语音识别服务。工作台的 Python 后端只监听本机回环地址。
+# 🎙️ RayVoice4-Open
 
-[![RayVoice4 中文短片封面](docs/media/promo-cover.jpg)](docs/media/promo.mp4)
+### 有时候，一句话已经想好了，手却还停在键盘上。
 
-[播放中文短片](docs/media/promo.mp4) · [声音实验室](docs/index.html) · [完整评测](docs/evals/refactor-1126-report.md)
+**让声音先走一步，把文字留给你决定。**
 
-## 第一次听写
+一个可以回听、编辑、接入语音识别服务的本机中文听写工作台，<br>
+也是一场把声音判断过程摊开给你看的开源实验。
 
-在本仓库根目录，用 Python 3.9 或更高版本运行。工作台只依赖标准库。
+[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![标准库](https://img.shields.io/badge/依赖-Python_标准库-20A786?style=for-the-badge)](#quickstart)
+[![MIT License](https://img.shields.io/badge/License-MIT-E3A64B?style=for-the-badge)](LICENSE)
+[![在线体验](https://img.shields.io/badge/GitHub_Pages-在线体验-2D8F83?style=for-the-badge&logo=github&logoColor=white)](https://raymortwinkle.github.io/RayVoice4-Open/)
+[![中文宣传片](https://img.shields.io/badge/▶-中文宣传片-DB795E?style=for-the-badge)](https://raymortwinkle.github.io/RayVoice4-Open/media/promo.mp4)
+[![Star](https://img.shields.io/badge/⭐-给项目一个_Star-7057A3?style=for-the-badge)](https://github.com/RayMorTwinkle/RayVoice4-Open)
+
+[✨ 在线交互体验站](https://raymortwinkle.github.io/RayVoice4-Open/) · [🎬 观看中文宣传片](https://raymortwinkle.github.io/RayVoice4-Open/media/promo.mp4) · [🚀 3 分钟上手](#quickstart) · [📊 实测对比](#evaluation) · [🏗️ 核心架构](#architecture)
+
+</div>
+
+<div align="center">
+
+[![点击观看 RayVoice4 中文宣传片：让声音成为文字](docs/media/showcase-1.png)](https://raymortwinkle.github.io/RayVoice4-Open/media/promo.mp4)
+
+**▶ 点击封面，观看中文宣传片** · [打开在线声音实验室 ↗](https://raymortwinkle.github.io/RayVoice4-Open/)
+
+<video controls playsinline preload="none" poster="docs/media/promo-cover.jpg" width="800">
+  <source src="https://raymortwinkle.github.io/RayVoice4-Open/media/promo.mp4" type="video/mp4">
+  你的浏览器暂不支持内嵌视频，请使用上方链接观看。
+</video>
+
+<sub>GitHub 的 README 可能不会显示内嵌播放器；点击封面或链接即可观看。</sub>
+
+</div>
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/media/showcase-2.png" alt="宣传片画面：放大时间轴，观察声音的能量分布" width="100%"><br><strong>🔍 放大时间轴</strong><br>看看声音的能量如何分布</td>
+    <td align="center" width="50%"><img src="docs/media/showcase-3.png" alt="宣传片画面：RayVoice4-Open，让实验可以重做" width="100%"><br><strong>🧪 让实验可以重做</strong><br>打开源码，也打开判断过程</td>
+  </tr>
+</table>
+
+## 💡 为什么做它？
+
+💭 说话比打字快，但你或许不想让一段没听清的录音直接变成文字，更不想让键盘声也被当成一句话。
+
+🎧 RayVoice4-Open 给你一张本机听写台：先录音、回听，再决定是否交给自己的语音服务转写；结果可以继续修改、复制。声音实验室还把真实样本和前后判断摆出来，让你亲耳听、亲自验证。
+
+## ✨ 核心亮点
+
+- 🎙️ **先听再发**：浏览器录音或导入 WAV，回听、下载，准备好了再手动发送转录。
+- ✍️ **文字由你掌控**：识别结果追加到可编辑草稿；想试手感？离线示例会回放预置文本，方便体验编辑和复制。
+- 🔌 **接入自己的语音服务**：通过兼容的 `/audio/transcriptions` 接口转写；本机工作台只监听回环地址。
+- 🔎 **看见声音的判断**：本机能量分析给出提示，轻声或短词即使未被检测为持续能量，也可以手动发送。
+- 🧪 **从样本到结果都能复查**：在线实验室可试听录音、查看新旧判断；评测脚本和逐条结果也在仓库里。
+- 🪶 **启动轻巧**：Python 3.9+，工作台后端只用标准库。
+
+<a name="architecture"></a>
+## 🏗️ 工作原理
+
+```mermaid
+flowchart LR
+    A[🎙️ 浏览器录音<br/>或导入 WAV] --> B[🎧 回听 / 下载]
+    B --> C[🔎 本机能量分析<br/>signal_gate.py]
+    C --> D[👆 用户决定发送]
+    D --> E[🔌 自备兼容语音服务<br/>audio/transcriptions]
+    E --> F[✍️ 结果追加到草稿<br/>编辑 / 复制]
+    G[📝 离线预置示例] --> F
+```
+
+能量分析是提示，不会替你挡住发送。只有点击「发送转录」后，配置的服务才会收到录音；离线示例使用预置文本，并不进行语音识别。
+
+<a name="evaluation"></a>
+## 📊 实测改善：让键盘声少一点「抢话」
+
+同一组输入，比较重构前后的能量门控判断：
+
+| 测试项目 | Before | After | 结果怎么看 |
+|:--|--:|--:|:--|
+| 合成稀疏敲击误放行 | 30 / 30 | **0 / 30** | 这组短促敲击不再被放行 |
+| 开发录音符合预期 | 1 / 2 | **2 / 2** | 键盘录音被拦截，普通话问候继续放行 |
+| 独立录音符合预期 | 7 / 11 | **7 / 11** | 前后相同，四个英语短词仍被漏检 |
+| 合成行为对照符合预期 | 40 / 40 | **40 / 40** | 这组对照结果保持不变 |
+
+<details>
+<summary><strong>📐 展开查看评测口径与限制</strong></summary>
+
+- 合成敲击是工程测试向量，包含不同对齐和采样率，并非 30 段真实录音。开发录音曾用于选择规则；独立录音包括一段快速打字和一位说话人的十个英语数字。
+- 两版均漏检 **one、three、seven、nine**。样本量与构成都不足以估算总体召回率；持续的非语音声音仍可能过门，轻声和短词也可能被漏掉。
+- 这里比较的是能量门控，不是语音识别准确率。实验未测识别字错率、模型幻听率、线上延迟或改稿次数。
+- 同机函数计时的中位数：IBM M2 打字由 **3.770 ms** 到 **2.051 ms**；计时不包含磁盘读取、模型、网络或前端渲染。
+- [完整评测报告](docs/evals/refactor-1126-report.md) · [旧版逐条结果](docs/evals/artifacts/before.json) · [新版逐条结果](docs/evals/artifacts/after.json) · [计时原始数据](docs/evals/artifacts/timing.json)
+
+</details>
+
+<a name="quickstart"></a>
+## 🚀 3 分钟本地跑起来
+
+准备好 **Python 3.9 或更高版本**，在仓库根目录执行：
 
 ```sh
 python3 app.py
 ```
 
-Windows 也可运行 `py -3 app.py`。在现代桌面浏览器打开终端显示的地址，默认是 `http://127.0.0.1:8765`。端口被占用时使用 `--port 8766`。
+在现代桌面浏览器打开终端显示的地址，然后：
 
-1. **播放示例**会逐字写入预置文稿，适合先试编辑与复制。此步骤可以离线完成。
-2. **开始录音**会请求麦克风权限。结束时，采集线程交付尾部样本，页面提供 WAV 回听和下载。也可以导入已有的单声道或双声道、16 位 PCM WAV。每段最多五分钟、24 MiB。
-3. **发送转录**把当前 WAV 交给启动时指定的服务，结果追加到已有文稿。页面显示本机能量分析，轻声或短词也可手动送转录。录音和草稿放在当前会话中，需要留存时使用下载或复制。
+1. 点击 **播放示例**，先体验预置文稿的编辑和复制，无需语音服务。
+2. 点击 **开始录音**并允许麦克风权限，结束后回听或下载；也可导入单声道或双声道的 16 位 PCM WAV，最长 5 分钟、最大 24 MiB。
+3. 想把录音转成文字？启动时通过 `--asr-base-url` 和 `--model` 配置自己运行的兼容服务，再点击 **发送转录**。运行 `python3 app.py --help` 可查看参数。
 
-## 接自己的语音服务
+<details>
+<summary><strong>🔐 关于服务、数据和功能边界</strong></summary>
 
-下例假设兼容服务已在本机 8000 端口运行，并部署了名为 `whisper-1` 的模型。按实际服务填写 API 根地址与模型名。
+- 兼容服务需提供 API 根地址下的 `/audio/transcriptions` 接口，并返回包含 `text` 的结果。远程服务使用 HTTPS；如需密钥，通过启动进程的 `RAYVOICE_ASR_KEY` 环境变量提供。点击发送后，配置的服务会收到录音。
+- 本仓库不自带通用离线语音识别模型；要离线转写，需要另备本地模型和兼容服务。离线示例只是预置文本。
+- 录音和草稿保存在当前会话中；需要留存时请下载 WAV 或复制文字。本版使用浏览器内草稿与复制，桌面版的全局热键和系统光标上屏不属于本开源工作台。
+- 本机模型实测曾将「语音」识别成「魚因」；转写结果需要自己检查。[查看原始记录](docs/evals/artifacts/local-asr.txt)
 
-```sh
-python3 app.py --asr-base-url http://127.0.0.1:8000/v1 --model whisper-1
-```
+</details>
 
-工作台通过 multipart 请求调用该根地址下的 `/audio/transcriptions`，读取返回的 `text`。远程服务使用 HTTPS。需要密钥时，从自己的终端或密钥管理器向启动进程注入 `RAYVOICE_ASR_KEY`。浏览器只看到服务地址与模型名；点击发送后，配置的服务会收到录音。离线示例仅回放预置文本，通用离线语音识别需要另备本地模型。
+## 📚 延伸阅读 & 许可
 
-本机 whisper.cpp 实测中，合成普通话末尾的“下午三点”被写成了“下午3點”，“语音”被写成了“魚因”。日志保留了原始结果。[模型、输入指纹与浏览器结果](docs/evals/artifacts/local-asr.txt) · [可选模型复测脚本](docs/evals/artifacts/local_asr_probe.py)
+- ✨ [在线交互体验站](https://raymortwinkle.github.io/RayVoice4-Open/)：试听样本，看看声音如何被判断。
+- 🎬 [中文宣传片](https://raymortwinkle.github.io/RayVoice4-Open/media/promo.mp4) · 📊 [完整评测报告](docs/evals/refactor-1126-report.md) · 🧾 [录音署名及许可](docs/evals/artifacts/fixtures/CREDITS.md)
+- 👋 [Ray 的个人主页](https://raymor.top) · 📄 [MIT 代码许可](LICENSE)
 
-## 为什么附带两段键盘录音？
+项目代码采用 MIT 许可。第三方测试录音及衍生波形遵循各自条款；短片、封面、配音与品牌作为展示素材分发，代码许可证不授予参考声线的使用权。
 
-一次短促的敲击能把整帧的平均能量拉高。旧版对越线帧全额计时，多个按键于是可能凑够语音时长。本次将背景估计与活动计时分开，按实际样本数累计，并检查是否出现至少一段持续声。
+<div align="center">
 
-| 在相同的输入上运行 | 旧版 | 新版 |
-|---|---:|---:|
-| 30 条合成稀疏敲击中的误放行 | 30 | 0 |
-| 开发录音符合预期 | 1 / 2 | 2 / 2 |
-| 独立录音符合预期 | 7 / 11 | 7 / 11 |
-| 合成行为对照符合预期 | 40 / 40 | 40 / 40 |
+**如果你喜欢这场声音实验，欢迎点个 ⭐ Star，让更多人听见它。**
 
-第一段机械键盘录音从放行变为拦截，第二段快速打字前后都被拦截。十个单人英语短词中，两版漏掉了相同的四条。完整报告给出逐条结果、门控耗时及限制。[评测报告](docs/evals/refactor-1126-report.md)
+Made with curiosity · RayVoice4-Open
 
-## 验证与开发
-
-```sh
-python3 -m unittest discover -s tests
-node --test tests/capture.test.mjs
-python3 docs/evals/artifacts/verify.py signal_gate.py
-```
-
-浏览器界面位于 `client/`，采集与 WAV 编码位于 `client/capture.mjs` 与 `client/pcm-worklet.js`。本机路由、音频校验与 ASR 适配在 `app.py`，能量判断在 `signal_gate.py`。桌面产品的全局热键和系统光标上屏属于独立的私有桌面版；本版使用浏览器内草稿与复制。
-
-`docs/` 是零构建静态站。可直接查看其中的 `index.html`，也可用以下命令预览声音实验室，打开 `http://127.0.0.1:8080`。发布 GitHub Pages 时选择 `main` 分支的 `/docs` 目录。
-
-```sh
-python3 -m http.server 8080 --bind 127.0.0.1 --directory docs
-```
-
-## 许可与素材
-
-项目代码采用 MIT。第三方测试录音及由它们衍生的波形按各自条款提供。短片、封面、配音与品牌作为项目展示素材分发，代码许可证不授予对参考声线的使用权。[代码许可](LICENSE) · [录音署名及许可](docs/evals/artifacts/fixtures/CREDITS.md)
+</div>
